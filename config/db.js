@@ -1,14 +1,15 @@
-const mysql2=require("mysql2/promise");
-require("dotenv").config();
+const mysql = require("mysql2/promise");
 
-const db=mysql2.createPool({
-    host:precess.env.DB_HOST,
-    user:process.env.DB_USER,
-    password:process.env.DB_PASS,
-    database:process.env.DB_NAME,
-    port:process.env.DB_PORT || 3006
+const db = mysql.createPool({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASS,
+  database: process.env.DB_NAME,
+  port: process.env.DB_PORT || 3306,
 });
 
-console.log("MYSQL connected!");
+db.getConnection()
+  .then(() => console.log("MySQL Connected Successfully"))
+  .catch((err) => console.error("MySQL Connection Failed:", err.message));
 
-module.exports=db;
+module.exports = db;
