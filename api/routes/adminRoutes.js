@@ -9,8 +9,6 @@ const {
   makeAdmin,
 } = require("../controllers/adminController");
 
-//first middleware check valid token
-//second middlware check role
 
 router.get("/users", auth, role("admin"), getUsers);
 router.get("/tasks", auth, role("admin"), getAllTasks);
